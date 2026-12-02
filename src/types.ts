@@ -115,3 +115,94 @@ export interface VectorFile {
   description: string;
   trees: TreeVector[];
 }
+
+// ---------------------------------------------------------------------------
+// Vesting types (YieldStreamVesting contract)
+// ---------------------------------------------------------------------------
+
+/** Emitted events from the YieldStreamVesting contract. */
+export enum VestingEventType {
+  Created = "vesting_created",
+  Claimed = "vesting_claimed",
+  ClawedBack = "vesting_clawed_back",
+}
+
+export interface VestingCreatedEvent {
+  vestingId: number;
+  creator: string;
+  beneficiary: string;
+  token: string;
+  totalAmount: bigint;
+  startTime: bigint;
+  cliffTime: bigint;
+  endTime: bigint;
+  clawbackEnabled: boolean;
+}
+
+export interface VestingClaimedEvent {
+  vestingId: number;
+  beneficiary: string;
+  amount: bigint;
+}
+
+export interface VestingClawedBackEvent {
+  vestingId: number;
+  creator: string;
+  clawableUnvested: bigint;
+  revokedVested: bigint;
+}
+
+export type VestingEvent =
+  | { type: "vesting_created"; event: VestingCreatedEvent }
+  | { type: "vesting_claimed"; event: VestingClaimedEvent }
+  | { type: "vesting_clawed_back"; event: VestingClawedBackEvent };
+
+/** On-chain vesting schedule state as returned by `get_vesting`. */
+export interface VestingSchedule {
+  id: number;
+  creator: string;
+  beneficiary: string;
+  token: string;
+  totalAmount: bigint;
+  startTime: bigint;
+  cliffTime: bigint;
+  endTime: bigint;
+  clawbackEnabled: boolean;
+  claimedAmount: bigint;
+  revokedVested: bigint;
+  createdAt: bigint;
+}
+
+/** Parameters for creating a vesting schedule via `create_vesting`. */
+export interface CreateVestingParams {
+  creator: string;
+  beneficiary: string;
+  token: string;
+  totalAmount: bigint | string | number;
+  startTime: bigint | number;
+  cliffTime: bigint | number;
+  endTime: bigint | number;
+  clawbackEnabled: boolean;
+}
+
+/** Parameters for claiming from a vesting schedule. */
+export interface VestingClaimParams {
+  beneficiary: string;
+  vestingId: number;
+}
+
+/** Parameters for clawing back a vesting schedule. */
+export interface VestingClawbackParams {
+  creator: string;
+  vestingId: number;
+}
+
+/** Configuration for the YieldStreamVesting client. */
+export interface YieldStreamVestingClientConfig {
+  /** Contract address on Stellar (starts with C...) */
+  contractId: string;
+  /** Stellar network passphrase (defaults to Testnet passphrase) */
+  networkPassphrase?: string;
+  /** Horizon / Soroban RPC URL */
+  rpcUrl?: string;
+}
