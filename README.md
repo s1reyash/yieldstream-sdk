@@ -140,6 +140,15 @@ if (alreadyClaimed) {
 
 ---
 
+## Examples & Getting Started
+
+New to Soroban? Start with the [`examples/`](./examples/README.md) folder:
+
+- [`examples/csv-to-merkle.ts`](./examples/csv-to-merkle.ts) — Parse a recipients CSV into a Merkle root and proofs.
+- [`examples/minimal-claim.ts`](./examples/minimal-claim.ts) — Minimal client setup and claim flow.
+
+---
+
 ## Development & Testing
 
 ```bash
